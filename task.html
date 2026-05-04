@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NSS Exam — 100 MCQ Quiz</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0f1e3c;
+    --navy-light: #1a2f5a;
+    --saffron: #ff6b1a;
+    --saffron-light: #ff8c4a;
+    --green: #138808;
+    --green-light: #1aac0a;
+    --gold: #f5a623;
+    --white: #ffffff;
+    --off-white: #f8f6f0;
+    --light-bg: #f0f4ff;
+    --card-bg: #ffffff;
+    --text-dark: #0f1e3c;
+    --text-mid: #3d4f70;
+    --text-muted: #7a88a8;
+    --border: #dde3f0;
+    --shadow: 0 4px 24px rgba(15,30,60,0.10);
+    --shadow-lg: 0 8px 40px rgba(15,30,60,0.16);
+    --radius: 14px;
+    --radius-sm: 8px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--off-white);
+    color: var(--text-dark);
+    min-height: 100vh;
+  }
+
+  /* ── HERO HEADER ── */
+  .hero {
+    background: var(--navy);
+    background-image: repeating-linear-gradient(
+      45deg,
+      rgba(255,107,26,0.04) 0px,
+      rgba(255,107,26,0.04) 1px,
+      transparent 1px,
+      transparent 40px
+    );
+    padding: 48px 24px 36px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    background: rgba(255,107,26,0.08);
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: -40px;
+    width: 160px; height: 160px;
+    border-radius: 50%;
+    background: rgba(19,136,8,0.08);
+  }
+  .tricolor-bar {
+    display: flex;
+    width: 120px;
+    height: 5px;
+    margin: 0 auto 20px;
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .tricolor-bar span { flex: 1; }
+  .tricolor-bar span:nth-child(1) { background: var(--saffron); }
+  .tricolor-bar span:nth-child(2) { background: var(--white); }
+  .tricolor-bar span:nth-child(3) { background: var(--green); }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,107,26,0.15);
+    color: var(--saffron-light);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+    border: 1px solid rgba(255,107,26,0.25);
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 5vw, 48px);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.15;
+    margin-bottom: 10px;
+  }
+  .hero h1 span { color: var(--saffron); }
+  .hero p {
+    font-size: 15px;
+    color: rgba(255,255,255,0.65);
+    max-width: 520px;
+    margin: 0 auto 28px;
+    font-weight: 300;
+  }
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .hero-stat {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: var(--radius-sm);
+    padding: 10px 18px;
+    text-align: center;
+  }
+  .hero-stat strong {
+    display: block;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--white);
+  }
+  .hero-stat span {
+    font-size: 11px;
+    color: rgba(255,255,255,0.5);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  /* ── MAIN WRAPPER ── */
+  .wrapper {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 32px 20px 60px;
+  }
+
+  /* ── CONTROLS ── */
+  .controls {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    padding: 20px 24px;
+    margin-bottom: 28px;
+    box-shadow: var(--shadow);
+  }
+  .controls-top {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+    align-items: center;
+  }
+  .btn {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 9px 18px;
+    border-radius: var(--radius-sm);
+    border: 1.5px solid var(--border);
+    background: var(--card-bg);
+    color: var(--text-mid);
+    cursor: pointer;
+    transition: all 0.18s;
+  }
+  .btn:hover { border-color: var(--navy); color: var(--navy); background: var(--light-bg); }
+  .btn.primary {
+    background: var(--navy);
+    color: var(--white);
+    border-color: var(--navy);
+  }
+  .btn.primary:hover { background: var(--navy-light); }
+  .btn.danger { border-color: #e74c3c; color: #e74c3c; }
+  .btn.danger:hover { background: #fff5f5; }
+  .btn.success { border-color: var(--green); color: var(--green); }
+  .btn.success:hover { background: #f0fff4; }
+
+  .filter-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .filter-chip {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: 20px;
+    border: 1.5px solid var(--border);
+    background: var(--card-bg);
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.18s;
+  }
+  .filter-chip:hover { border-color: var(--navy); color: var(--navy); }
+  .filter-chip.active { background: var(--navy); color: var(--white); border-color: var(--navy); }
+  .filter-chip.f-health.active { background: #138808; border-color: #138808; }
+  .filter-chip.f-fire.active { background: #c0392b; border-color: #c0392b; }
+  .filter-chip.f-women.active { background: #8e44ad; border-color: #8e44ad; }
+  .filter-chip.f-national.active { background: #2471a3; border-color: #2471a3; }
+  .filter-chip.f-nss.active { background: var(--saffron); border-color: var(--saffron); }
+
+  /* ── SCORE PANEL ── */
+  .score-panel {
+    display: none;
+    background: var(--navy);
+    border-radius: var(--radius);
+    padding: 28px;
+    margin-bottom: 28px;
+    text-align: center;
+    color: white;
+    box-shadow: var(--shadow-lg);
+  }
+  .score-panel.visible { display: block; }
+  .score-big { font-family: 'Playfair Display', serif; font-size: 64px; font-weight: 900; color: var(--gold); }
+  .score-sub { font-size: 15px; color: rgba(255,255,255,0.7); margin-top: 4px; }
+  .score-breakdown {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+  }
+  .score-item { font-size: 13px; }
+  .score-item strong { display: block; font-size: 20px; font-weight: 700; }
+  .score-item.correct strong { color: #2ecc71; }
+  .score-item.wrong strong { color: #e74c3c; }
+  .score-item.skip strong { color: var(--gold); }
+
+  /* ── PROGRESS ── */
+  .progress-bar-wrap {
+    background: var(--border);
+    border-radius: 4px;
+    height: 5px;
+    margin-bottom: 24px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--saffron), var(--green));
+    border-radius: 4px;
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+
+  /* ── SECTION HEADING ── */
+  .section-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 32px 0 16px;
+  }
+  .section-dot {
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .section-head h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-dark);
+  }
+  .section-count {
+    font-size: 12px;
+    font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 12px;
+    margin-left: auto;
+  }
+
+  /* ── QUESTION CARD ── */
+  .q-card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    border: 1.5px solid var(--border);
+    padding: 22px 24px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .q-card:hover { border-color: #b8c5e0; box-shadow: var(--shadow-lg); }
+  .q-card.answered-correct { border-color: #27ae60; background: #f6fff8; }
+  .q-card.answered-wrong { border-color: #e74c3c; background: #fff5f5; }
+
+  .q-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .q-num-badge {
+    font-size: 11px;
+    font-weight: 700;
+    background: var(--navy);
+    color: white;
+    padding: 3px 9px;
+    border-radius: 6px;
+    letter-spacing: 0.04em;
+  }
+  .q-topic-badge {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 9px;
+    border-radius: 20px;
+  }
+  .topic-health { background: #e8f5e9; color: #1b5e20; }
+  .topic-fire { background: #fdecea; color: #b71c1c; }
+  .topic-women { background: #f3e5f5; color: #4a148c; }
+  .topic-national { background: #e3f2fd; color: #0d47a1; }
+  .topic-nss { background: #fff3e0; color: #e65100; }
+
+  .q-text {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-dark);
+    line-height: 1.55;
+    margin-bottom: 16px;
+  }
+
+  .options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  @media (max-width: 560px) { .options-grid { grid-template-columns: 1fr; } }
+
+  .opt-btn {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    text-align: left;
+    padding: 10px 14px;
+    border-radius: var(--radius-sm);
+    border: 1.5px solid var(--border);
+    background: var(--off-white);
+    color: var(--text-mid);
+    cursor: pointer;
+    transition: all 0.16s;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    line-height: 1.4;
+  }
+  .opt-btn:hover:not(:disabled) {
+    border-color: var(--navy);
+    background: var(--light-bg);
+    color: var(--navy);
+  }
+  .opt-btn:disabled { cursor: default; }
+  .opt-btn.selected-correct {
+    border-color: #27ae60;
+    background: #eafaf1;
+    color: #1e8449;
+    font-weight: 500;
+  }
+  .opt-btn.selected-wrong {
+    border-color: #e74c3c;
+    background: #fdedec;
+    color: #c0392b;
+    font-weight: 500;
+  }
+  .opt-btn.show-correct {
+    border-color: #27ae60;
+    background: #eafaf1;
+    color: #1e8449;
+    font-weight: 500;
+  }
+  .opt-letter {
+    font-size: 11px;
+    font-weight: 700;
+    background: rgba(0,0,0,0.06);
+    padding: 2px 6px;
+    border-radius: 4px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .selected-correct .opt-letter { background: rgba(39,174,96,0.15); }
+  .selected-wrong .opt-letter { background: rgba(231,76,60,0.15); }
+  .show-correct .opt-letter { background: rgba(39,174,96,0.15); }
+
+  /* ── SUBMIT AREA ── */
+  .submit-area {
+    text-align: center;
+    padding: 40px 20px;
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    border: 1.5px dashed var(--border);
+    margin-top: 32px;
+  }
+  .submit-area h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+  }
+  .submit-area p { font-size: 14px; color: var(--text-muted); margin-bottom: 20px; }
+  .answered-count { font-size: 14px; color: var(--text-mid); margin-bottom: 16px; }
+  .answered-count strong { color: var(--navy); font-size: 18px; }
+
+  /* ── ANSWER KEY PANEL ── */
+  .answer-key {
+    display: none;
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    padding: 24px;
+    margin-top: 28px;
+    box-shadow: var(--shadow);
+  }
+  .answer-key.visible { display: block; }
+  .answer-key h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: var(--text-dark);
+  }
+  .key-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+    gap: 6px;
+  }
+  .key-item {
+    font-size: 12px;
+    padding: 6px 8px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    text-align: center;
+  }
+  .key-item span { font-weight: 700; display: block; color: var(--green); font-size: 14px; }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 12px;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border);
+  }
+  .view-counter {
+    margin-top: 10px;
+    font-weight: 500;
+    color: var(--text-mid);
+  }
+
+  @media print {
+    .controls, .hero-stats, .submit-area, .answer-key, .btn, .filter-chip { display: none !important; }
+    .q-card { break-inside: avoid; border: 1px solid #ccc; box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="tricolor-bar"><span></span><span></span><span></span></div>
+  <div class="hero-badge">NSS — National Service Scheme</div>
+  <h1>100 MCQ <span>Practice Quiz</span></h1>
+  <p>Health &amp; Hygiene · Fire &amp; Safety · Women Empowerment · National Integration · NSS &amp; Civic Duties</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><strong>100</strong><span>Questions</span></div>
+    <div class="hero-stat"><strong>5</strong><span>Topics</span></div>
+    <div class="hero-stat"><strong>4</strong><span>Options</span></div>
+    <div class="hero-stat"><strong>100</strong><span>Marks</span></div>
+  </div>
+</div>
+
+<div class="wrapper">
+
+  <!-- SCORE PANEL -->
+  <div class="score-panel" id="score-panel">
+    <div style="font-size:13px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:4px;">Your Score</div>
+    <div class="score-big" id="score-big">0/100</div>
+    <div class="score-sub" id="score-sub">Keep practising!</div>
+    <div class="score-breakdown">
+      <div class="score-item correct"><strong id="s-correct">0</strong>Correct</div>
+      <div class="score-item wrong"><strong id="s-wrong">0</strong>Wrong</div>
+      <div class="score-item skip"><strong id="s-skip">0</strong>Skipped</div>
+    </div>
+  </div>
+
+  <!-- CONTROLS -->
+  <div class="controls">
+    <div class="controls-top">
+      <button class="btn primary" onclick="submitQuiz()">Submit &amp; Get Score</button>
+      <button class="btn success" onclick="toggleAnswerKey()">Answer Key</button>
+      <button class="btn" onclick="resetQuiz()">Reset</button>
+      <button class="btn" onclick="window.print()">Print</button>
+    </div>
+    <div class="filter-row">
+      <button class="filter-chip active" onclick="filterTopic('all',this)">All (100)</button>
+      <button class="filter-chip f-health" onclick="filterTopic('health',this)">Health &amp; Hygiene (20)</button>
+      <button class="filter-chip f-fire" onclick="filterTopic('fire',this)">Fire &amp; Safety (20)</button>
+      <button class="filter-chip f-women" onclick="filterTopic('women',this)">Women Empowerment (20)</button>
+      <button class="filter-chip f-national" onclick="filterTopic('national',this)">National Integration (20)</button>
+      <button class="filter-chip f-nss" onclick="filterTopic('nss',this)">NSS &amp; Civic (20)</button>
+    </div>
+  </div>
+
+  <!-- PROGRESS -->
+  <div class="progress-bar-wrap">
+    <div class="progress-bar-fill" id="progress-fill"></div>
+  </div>
+
+  <!-- QUESTIONS -->
+  <div id="quiz-container"></div>
+
+  <!-- SUBMIT AREA -->
+  <div class="submit-area" id="submit-area">
+    <h3>Ready to check your score?</h3>
+    <div class="answered-count">You have answered <strong id="ans-count">0</strong> out of 100 questions</div>
+    <p>Click submit to see your results and correct answers highlighted.</p>
+    <button class="btn primary" onclick="submitQuiz()">Submit Quiz &amp; See Score</button>
+  </div>
+
+  <!-- ANSWER KEY -->
+  <div class="answer-key" id="answer-key">
+    <h3>Answer Key — All 100 Questions</h3>
+    <div class="key-grid" id="key-grid"></div>
+  </div>
+
+</div>
+
+<footer>
+  NSS Exam Preparation · 100 MCQ · Health, Safety, Women Empowerment, National Integration, Civic Duties
+  <div class="view-counter">Total Page Views: <span id="view-count">...</span></div>
+</footer>
+
+<script>
+const Q = [
+// HEALTH & HYGIENE
+{id:1,cat:'health',q:"According to WHO, health is defined as a state of complete:",opts:["Absence of disease","Physical, mental and social well-being","Physical fitness only","Mental peace"],ans:1},
+{id:2,cat:'health',q:"Which of the following is an example of wet waste?",opts:["Glass bottles","Food scraps and yard waste","Plastic bags","Old newspapers"],ans:1},
+{id:3,cat:'health',q:"What does source segregation of waste mean?",opts:["Burning waste at source","Separating waste at the location it is generated","Collecting waste centrally","Dumping all waste together"],ans:1},
+{id:4,cat:'health',q:"Biodegradable waste is best managed by:",opts:["Burning","Landfill dumping","Composting","Ocean disposal"],ans:2},
+{id:5,cat:'health',q:"Hazardous waste includes:",opts:["Paper and glass","Food scraps","Diapers, cleaning agents, mosquito repellents","Plastic bottles"],ans:2},
+{id:6,cat:'health',q:"The Swachh Bharat Mission was launched in which year?",opts:["2010","2012","2014","2016"],ans:2},
+{id:7,cat:'health',q:"Burning hazardous waste produces which harmful substance?",opts:["Oxygen","Dioxins and poisonous gases","Carbon dioxide only","Water vapour"],ans:1},
+{id:8,cat:'health',q:"What is the primary objective of proper solid waste management?",opts:["Increase government revenue","Minimize environmental impact and promote sustainability","Reduce employment","Build more landfills"],ans:1},
+{id:9,cat:'health',q:"COVID-19 is primarily spread through:",opts:["Contaminated food","Respiratory droplets and aerosols","Insect bites","Skin contact"],ans:1},
+{id:10,cat:'health',q:"Personal hygiene practice most effective in preventing disease spread:",opts:["Wearing fashionable clothes","Regular handwashing with soap","Eating fast food","Sleeping more"],ans:1},
+{id:11,cat:'health',q:"Dry waste suitable for recycling includes:",opts:["Food peels","Soiled wrappers","Plastic, glass, metal and paper","Vegetable scraps"],ans:2},
+{id:12,cat:'health',q:"First aid is best described as:",opts:["Permanent medical treatment","Immediate care before professional help arrives","Surgery at home","Diagnosis of diseases"],ans:1},
+{id:13,cat:'health',q:"CPR stands for:",opts:["Cardio Physical Relaxation","Central Protective Response","Cardiopulmonary Resuscitation","Cardiac Patient Record"],ans:2},
+{id:14,cat:'health',q:"Psychological First Aid (PFA) is used:",opts:["Only by psychiatrists","In the immediate aftermath of disaster to reduce distress","For physical injuries only","For surgery preparation"],ans:1},
+{id:15,cat:'health',q:"Which disease can spread from improperly managed solid waste?",opts:["Diabetes","Hypertension","Malaria and cholera","Arthritis"],ans:2},
+{id:16,cat:'health',q:"International Yoga Day is observed on:",opts:["5 June","21 June","7 April","19 November"],ans:1},
+{id:17,cat:'health',q:"World Health Day is celebrated on:",opts:["22 April","7 April","1 May","21 March"],ans:1},
+{id:18,cat:'health',q:"What should be done with medical/biomedical waste?",opts:["Mixed with kitchen waste","Disposed separately following protocols","Burned openly","Put in roadside bins"],ans:1},
+{id:19,cat:'health',q:"Clean India Mission focuses on:",opts:["Building highways","Improving sanitation and scientific solid waste management","Digital payments","Space exploration"],ans:1},
+{id:20,cat:'health',q:"Which component is NOT part of Psychological First Aid?",opts:["Active listening","Compassion","Forced discussion of trauma","Social support"],ans:2},
+
+// FIRE & SAFETY
+{id:21,cat:'fire',q:"In India, traffic rules are governed by:",opts:["Civil Procedure Code, 1908","Motor Vehicles Act, 1988","Indian Penal Code","Traffic Act, 1950"],ans:1},
+{id:22,cat:'fire',q:"Helmets are mandatory for:",opts:["Car passengers only","Two-wheeler riders and pillion passengers","Cyclists only","No one"],ans:1},
+{id:23,cat:'fire',q:"What action should be taken at a yellow traffic signal?",opts:["Speed up","Ignore it","Slow down and prepare to stop","Honk continuously"],ans:2},
+{id:24,cat:'fire',q:"Drunk driving is:",opts:["Acceptable on highways","Only illegal at night","Illegal and dangerous","Permitted with a special license"],ans:2},
+{id:25,cat:'fire',q:"First step when a fire breaks out in a building:",opts:["Search for valuables","Alert others and evacuate immediately","Lock all doors","Continue working"],ans:1},
+{id:26,cat:'fire',q:"What does ANPR stand for in traffic management?",opts:["Automated National Priority Route","Automatic Number Plate Recognition","Annual National Police Report","Advanced Navigation Planning Resource"],ans:1},
+{id:27,cat:'fire',q:"A Traffic Management System (TMS) primarily aims to:",opts:["Increase fuel prices","Optimize traffic flow and improve road safety","Reduce car manufacturing","Build toll gates"],ans:1},
+{id:28,cat:'fire',q:"Which side should you overtake a vehicle on in India?",opts:["Left side","Either side","Right side","Only on highways"],ans:2},
+{id:29,cat:'fire',q:"What is a silence zone in traffic rules?",opts:["Zone with no vehicles","Designated area where honking is prohibited","Restricted military area","Highway fast lane"],ans:1},
+{id:30,cat:'fire',q:"The purpose of TMS data collection is to:",opts:["Track criminals","Gather real-time information about traffic flow and incidents","Monitor pollution only","Count pedestrians"],ans:1},
+{id:31,cat:'fire',q:"What should a driver do at a pedestrian crossing?",opts:["Speed through quickly","Honk to clear pedestrians","Stop for pedestrians","Go around pedestrians"],ans:2},
+{id:32,cat:'fire',q:"Dynamic speed limits in TMS are adjusted based on:",opts:["Driver's age","Traffic conditions and weather","Vehicle color","Time of day only"],ans:1},
+{id:33,cat:'fire',q:"Which vehicle document is mandatory for all vehicles in India?",opts:["Fitness certificate only","Valid third-party insurance","International driving permit","NOC certificate"],ans:1},
+{id:34,cat:'fire',q:"What fire class involves electrical equipment?",opts:["Class A","Class B","Class C","Class D"],ans:2},
+{id:35,cat:'fire',q:"Maintaining safe distance from other vehicles helps:",opts:["Increase fuel efficiency","Prevent accidents by allowing reaction time","Reduce traffic fines","Improve vehicle speed"],ans:1},
+{id:36,cat:'fire',q:"License suspension can result from:",opts:["Driving slowly","Wearing a seatbelt","Serious traffic offenses","Using turn signals"],ans:2},
+{id:37,cat:'fire',q:"The correct action when an emergency vehicle approaches is:",opts:["Accelerate and move ahead","Yield and give way","Stop in the middle of the road","Ignore and continue"],ans:1},
+{id:38,cat:'fire',q:"Which is NOT a benefit of a Traffic Management System?",opts:["Reduced congestion","Enhanced safety","Increased fuel costs","Better environmental impact"],ans:2},
+{id:39,cat:'fire',q:"National Technology Day (India) is observed on:",opts:["11 May","11 June","11 April","11 March"],ans:0},
+{id:40,cat:'fire',q:"Vehicles may be impounded for driving without:",opts:["GPS system","Music system","Insurance or a valid license","Air conditioning"],ans:2},
+
+// WOMEN EMPOWERMENT
+{id:41,cat:'women',q:"International Women's Day is observed on:",opts:["19 November","8 March","24 January","11 February"],ans:1},
+{id:42,cat:'women',q:"National Girl Child Day (India) is observed on:",opts:["14 November","8 March","24 January","12 January"],ans:2},
+{id:43,cat:'women',q:"National Women's Day in India is observed on:",opts:["8 March","13 February","19 November","24 January"],ans:1},
+{id:44,cat:'women',q:"International Day of Women and Girls in Science is on:",opts:["8 March","28 February","11 February","21 March"],ans:2},
+{id:45,cat:'women',q:"International Men's Day is observed on:",opts:["8 March","19 November","24 January","13 February"],ans:1},
+{id:46,cat:'women',q:"Women empowerment means providing women with:",opts:["Only economic independence","Power, rights, and opportunities to make own decisions","Control over men","Access to fashion"],ans:1},
+{id:47,cat:'women',q:"The Beti Bachao Beti Padhao scheme aims to:",opts:["Increase population","Save the girl child and promote girl education","Build women-only schools","Reduce women in workforce"],ans:1},
+{id:48,cat:'women',q:"Which article of Indian Constitution grants equality to women?",opts:["Article 14","Article 19","Article 21","Article 32"],ans:0},
+{id:49,cat:'women',q:"Female literacy in India has been improving due to:",opts:["Urbanization only","Government schemes like Beti Bachao, Sarva Shiksha Abhiyan","Reduced population","Industrialization"],ans:1},
+{id:50,cat:'women',q:"Universal Children's Day is observed on:",opts:["14 November","1 June","20 November","12 August"],ans:2},
+{id:51,cat:'women',q:"Self Help Groups (SHGs) primarily help women by:",opts:["Providing free goods","Building financial independence through micro-credit","Offering government jobs","Reducing taxes"],ans:1},
+{id:52,cat:'women',q:"Which scheme provides financial support to pregnant women?",opts:["PM Awas Yojana","Pradhan Mantri Matru Vandana Yojana","MGNREGS","PM Kisan"],ans:1},
+{id:53,cat:'women',q:"The Prevention of Domestic Violence Act was enacted in India in:",opts:["1996","2000","2005","2010"],ans:2},
+{id:54,cat:'women',q:"POCSO Act protects:",opts:["Animals","Children from sexual offences","Senior citizens","Women in workplace only"],ans:1},
+{id:55,cat:'women',q:"India's first woman Prime Minister was:",opts:["Sarojini Naidu","Pratibha Patil","Indira Gandhi","Sushma Swaraj"],ans:2},
+{id:56,cat:'women',q:"The right to education (6–14 years) is supported by:",opts:["Article 44","Article 45","Article 39","Article 51"],ans:1},
+{id:57,cat:'women',q:"Gender equality is addressed under which SDG?",opts:["SDG 1","SDG 3","SDG 5","SDG 7"],ans:2},
+{id:58,cat:'women',q:"Mahila e-Haat is an online marketing platform for:",opts:["Male entrepreneurs","Women entrepreneurs and SHGs","Government employees","Export companies"],ans:1},
+{id:59,cat:'women',q:"NSS volunteers can support women empowerment through:",opts:["Ignoring gender issues","Conducting awareness camps on women's rights","Avoiding rural areas","Only urban programmes"],ans:1},
+{id:60,cat:'women',q:"World Day of Social Justice is observed on:",opts:["21 February","8 March","20 February","23 March"],ans:2},
+
+// NATIONAL INTEGRATION
+{id:61,cat:'national',q:"National Unity Day is observed on:",opts:["26 January","31 October","15 August","2 October"],ans:1},
+{id:62,cat:'national',q:"National Youth Day (India) is observed on:",opts:["26 January","14 November","12 January","5 September"],ans:2},
+{id:63,cat:'national',q:"National Youth Day commemorates the birth anniversary of:",opts:["Mahatma Gandhi","Swami Vivekananda","Jawaharlal Nehru","B.R. Ambedkar"],ans:1},
+{id:64,cat:'national',q:"India's Independence Day is celebrated on:",opts:["26 January","2 October","15 August","14 November"],ans:2},
+{id:65,cat:'national',q:"Martyrs' Day in India is observed on:",opts:["26 January","30 January","15 August","2 October"],ans:1},
+{id:66,cat:'national',q:"National Integration means:",opts:["Imposing a single culture","Unity among people of diverse backgrounds, religions, languages","Merger of states","Economic planning"],ans:1},
+{id:67,cat:'national',q:"The motto 'Unity in Diversity' best describes:",opts:["India's economic policy","India's cultural fabric with varied traditions living together","India's foreign policy","India's military strategy"],ans:1},
+{id:68,cat:'national',q:"National Integration Day is observed on:",opts:["19 November","26 January","31 October","12 January"],ans:0},
+{id:69,cat:'national',q:"Republic Day is celebrated on:",opts:["15 August","2 October","26 January","14 November"],ans:2},
+{id:70,cat:'national',q:"The first NSS Republic Day Camp was held in:",opts:["1969","1975","1988","2000"],ans:2},
+{id:71,cat:'national',q:"Kargil Memorial Day is observed on:",opts:["15 August","26 July","26 January","2 October"],ans:1},
+{id:72,cat:'national',q:"National Education Day in India is on:",opts:["5 September","11 November","14 November","28 February"],ans:1},
+{id:73,cat:'national',q:"Children's Day in India is celebrated on:",opts:["12 January","26 January","14 November","20 November"],ans:2},
+{id:74,cat:'national',q:"Farmers Day in India is observed on:",opts:["1 June","1 July","23 December","15 January"],ans:2},
+{id:75,cat:'national',q:"Constitution Day of India is observed on:",opts:["26 January","15 August","26 November","2 October"],ans:2},
+{id:76,cat:'national',q:"Anti-Terrorism Day in India is observed on:",opts:["30 January","21 May","26 November","13 February"],ans:1},
+{id:77,cat:'national',q:"Which day is observed as National Science Day?",opts:["11 May","11 February","28 February","11 November"],ans:2},
+{id:78,cat:'national',q:"National Sports Day is observed on:",opts:["12 August","29 August","15 August","5 September"],ans:1},
+{id:79,cat:'national',q:"Constitution Day and National Milk Day share the date:",opts:["14 November","11 November","26 November","26 January"],ans:2},
+{id:80,cat:'national',q:"India is vulnerable to how many types of disasters as per statistics?",opts:["10","20","30","40"],ans:2},
+
+// NSS & CIVIC DUTIES
+{id:81,cat:'nss',q:"NSS stands for:",opts:["National Social Service","National Service Scheme","National Students' Society","National Skill Scheme"],ans:1},
+{id:82,cat:'nss',q:"NSS was launched in:",opts:["1947","1950","1969","1975"],ans:2},
+{id:83,cat:'nss',q:"The motto of NSS is:",opts:["Unity in Diversity","Satyameva Jayate","Not Me But You","Work is Worship"],ans:2},
+{id:84,cat:'nss',q:"The NSS badge symbol is based on:",opts:["Ashoka Chakra","Rath wheel of Konark Sun Temple","Lotus flower","Lion capital"],ans:1},
+{id:85,cat:'nss',q:"Red color in the NSS badge signifies:",opts:["Danger","Energy and spirit of NSS volunteers","Blood donation","Fire safety"],ans:1},
+{id:86,cat:'nss',q:"Blue color in NSS badge signifies:",opts:["Water conservation","Peace","The cosmos — NSS contributing to mankind's welfare","Loyalty to government"],ans:2},
+{id:87,cat:'nss',q:"The 8 bars in the Konark wheel in the NSS badge represent:",opts:["8 states of India","8 objectives of NSS","24 hours — service round the clock","8 types of service"],ans:2},
+{id:88,cat:'nss',q:"NSS is conducted by which ministry?",opts:["Ministry of Education","Ministry of Youth Affairs and Sports","Ministry of Social Justice","Ministry of Rural Development"],ans:1},
+{id:89,cat:'nss',q:"NSS was launched in the centenary year of:",opts:["Swami Vivekananda","B.R. Ambedkar","Mahatma Gandhi","Jawaharlal Nehru"],ans:2},
+{id:90,cat:'nss',q:"How many volunteers participated when NSS was first launched?",opts:["10,000","20,000","40,000","1,00,000"],ans:2},
+{id:91,cat:'nss',q:"The NSS Republic Day Parade Camp takes place at:",opts:["Mumbai","Chennai","Rajpath, New Delhi","Kolkata"],ans:2},
+{id:92,cat:'nss',q:"NSS Adventure Program camps are conducted in:",opts:["Rajasthan desert","Himalayan Region and Arunachal Pradesh","Kerala backwaters","Tamil Nadu coast"],ans:1},
+{id:93,cat:'nss',q:"National Youth Festival is organized from:",opts:["1st to 7th January","12th to 16th January","26th to 31st January","15th to 20th August"],ans:1},
+{id:94,cat:'nss',q:"Disaster Management Act was enacted in:",opts:["1995","2000","2005","2010"],ans:2},
+{id:95,cat:'nss',q:"What type of disaster is a flood classified as?",opts:["Geological disaster","Biological disaster","Water and climate disaster","Man-made disaster"],ans:2},
+{id:96,cat:'nss',q:"Youth can contribute to disaster management by:",opts:["Only watching news","Raising awareness, volunteering and disaster risk reduction","Avoiding affected areas","Waiting for government action only"],ans:1},
+{id:97,cat:'nss',q:"The duration of each National Integration Camp (NIC) is:",opts:["3 days","5 days","7 days","10 days"],ans:2},
+{id:98,cat:'nss',q:"Over how many students have benefitted from NSS since inception?",opts:["1 crore","3.5 crore","7.4 crore","10 crore"],ans:2},
+{id:99,cat:'nss',q:"World Blood Donor Day is on:",opts:["8 May","14 June","1 July","12 August"],ans:1},
+{id:100,cat:'nss',q:"World Environment Day is observed on:",opts:["22 April","22 March","5 June","28 July"],ans:2}
+];
+
+const LABELS = ['A','B','C','D'];
+const CAT_NAMES = { health:'Health & Hygiene', fire:'Fire & Safety', women:'Women Empowerment', national:'National Integration', nss:'NSS & Civic Duties' };
+const CAT_COLORS = { health:'#138808', fire:'#c0392b', women:'#8e44ad', national:'#2471a3', nss:'#e65100' };
+let answers = {};
+let submitted = false;
+let currentFilter = 'all';
+
+function renderAll(filter) {
+  currentFilter = filter;
+  const cats = ['health','fire','women','national','nss'];
+  const container = document.getElementById('quiz-container');
+  container.innerHTML = '';
+
+  cats.forEach(cat => {
+    const qs = filter === 'all' || filter === cat ? Q.filter(q => q.cat === cat) : [];
+    if (!qs.length) return;
+    const head = document.createElement('div');
+    head.className = 'section-head';
+    head.innerHTML = `
+      <div class="section-dot" style="background:${CAT_COLORS[cat]}"></div>
+      <h2>${CAT_NAMES[cat]}</h2>
+      <span class="section-count" style="background:${CAT_COLORS[cat]}18;color:${CAT_COLORS[cat]}">${qs.length} questions</span>
+    `;
+    container.appendChild(head);
+    qs.forEach(q => container.appendChild(buildCard(q)));
+  });
+}
+
+function buildCard(q) {
+  const card = document.createElement('div');
+  card.className = 'q-card';
+  card.id = 'card-' + q.id;
+
+  const userAns = answers[q.id];
+  const isCorrect = userAns === q.ans;
+
+  if (submitted && userAns !== undefined) {
+    card.classList.add(isCorrect ? 'answered-correct' : 'answered-wrong');
+  }
+
+  card.innerHTML = `
+    <div class="q-meta">
+      <span class="q-num-badge">Q${q.id}</span>
+      <span class="q-topic-badge topic-${q.cat}">${CAT_NAMES[q.cat]}</span>
+    </div>
+    <div class="q-text">${q.q}</div>
+    <div class="options-grid">
+      ${q.opts.map((opt, i) => {
+        let cls = '';
+        if (submitted) {
+          if (i === q.ans) cls = 'show-correct';
+          else if (userAns === i && i !== q.ans) cls = 'selected-wrong';
+        } else if (userAns === i) {
+          cls = 'selected-correct';
+        }
+        return `<button class="opt-btn ${cls}" onclick="selectAnswer(${q.id},${i})" ${submitted ? 'disabled' : ''}>
+          <span class="opt-letter">${LABELS[i]}</span>${opt}
+        </button>`;
+      }).join('')}
+    </div>
+  `;
+  return card;
+}
+
+function selectAnswer(qid, optIdx) {
+  if (submitted) return;
+  answers[qid] = optIdx;
+  const card = document.getElementById('card-' + qid);
+  card.querySelectorAll('.opt-btn').forEach((btn, i) => {
+    btn.className = 'opt-btn' + (i === optIdx ? ' selected-correct' : '');
+  });
+  updateProgress();
+}
+
+function updateProgress() {
+  const count = Object.keys(answers).length;
+  const pct = (count / 100) * 100;
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('ans-count').textContent = count;
+}
+
+function submitQuiz() {
+  submitted = true;
+  let correct = 0;
+  Q.forEach(q => { if (answers[q.id] === q.ans) correct++; });
+  const wrong = Object.keys(answers).length - correct;
+  const skipped = 100 - Object.keys(answers).length;
+  const pct = correct;
+
+  document.getElementById('score-big').textContent = correct + '/100';
+  document.getElementById('s-correct').textContent = correct;
+  document.getElementById('s-wrong').textContent = wrong;
+  document.getElementById('s-skip').textContent = skipped;
+
+  let msg = correct >= 80 ? '🏆 Excellent! Outstanding performance!' :
+            correct >= 60 ? '👍 Good job! Keep it up!' :
+            correct >= 40 ? '📚 Fair. More practice needed.' : '💪 Keep studying — you\'ve got this!';
+  document.getElementById('score-sub').textContent = msg;
+
+  const panel = document.getElementById('score-panel');
+  panel.classList.add('visible');
+  panel.scrollIntoView({ behavior: 'smooth' });
+
+  renderAll(currentFilter);
+  document.getElementById('submit-area').style.display = 'none';
+}
+
+function toggleAnswerKey() {
+  const key = document.getElementById('answer-key');
+  if (key.classList.contains('visible')) {
+    key.classList.remove('visible');
+    return;
+  }
+  const grid = document.getElementById('key-grid');
+  grid.innerHTML = Q.map(q =>
+    `<div class="key-item">Q${q.id} <span>${LABELS[q.ans]}</span></div>`
+  ).join('');
+  key.classList.add('visible');
+  key.scrollIntoView({ behavior: 'smooth' });
+}
+
+function resetQuiz() {
+  answers = {};
+  submitted = false;
+  document.getElementById('score-panel').classList.remove('visible');
+  document.getElementById('answer-key').classList.remove('visible');
+  document.getElementById('submit-area').style.display = 'block';
+  updateProgress();
+  renderAll(currentFilter);
+}
+
+function filterTopic(cat, el) {
+  document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  renderAll(cat);
+}
+
+// Global View Counter Logic
+async function updateViewCount() {
+  const countEl = document.getElementById('view-count');
+  try {
+    // Using a free public API to track hits (re-usable for static sites)
+    const response = await fetch('https://api.counterapi.dev/v1/nss_practice_quiz/total_views/up');
+    const data = await response.json();
+    countEl.textContent = data.count;
+  } catch (err) {
+    // Fallback: If the API fails, show a local session count
+    let localViews = parseInt(localStorage.getItem('local_views') || 0) + 1;
+    localStorage.setItem('local_views', localViews);
+    countEl.textContent = localViews + " (local)";
+  }
+}
+
+updateViewCount();
+renderAll('all');
+</script>
+</body>
+</html>
